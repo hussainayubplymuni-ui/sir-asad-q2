@@ -1,5 +1,4 @@
-; HUSSAIN AYUB
-; QUESTION 2
+
 
 
 section .data
