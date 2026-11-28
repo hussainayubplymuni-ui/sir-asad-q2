@@ -1,4 +1,4 @@
-; question 3
+
 
 section .data
     A db 2, 4, 6, 8, 10, 12, 14, 16, 18, 20
@@ -20,29 +20,29 @@ next:
     mov ecx, 3
     mul ecx
     add eax, 1
-    mov esi, eax                 ; total so far
+    mov esi, eax                 
 
-    ; C[i] * 2 + 1
+    
     movzx eax, byte [r9 + r11]
     mov ecx, 2
     mul ecx
     add eax, 1
     add esi, eax
 
-    ; (A[i] + C[i]) / 2
+    
     movzx eax, byte [r8 + r11]
     movzx edi, byte [r9 + r11]
     add eax, edi
-    mov edx, 0                   ; clear edx before div
+    mov edx, 0                   
     mov ecx, 2
     div ecx
     add esi, eax
 
-    mov [r10 + r11], sil         ; B[i] = total
+    mov [r10 + r11], sil         
 
     inc r11
     cmp r11, 10
     jl next
 
-    movzx eax, byte [r10 + 9]    ; return B[9]
+    movzx eax, byte [r10 + 9]    
     ret
