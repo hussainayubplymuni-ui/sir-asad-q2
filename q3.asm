@@ -1,5 +1,3 @@
-
-
 section .data
     A db 2, 4, 6, 8, 10, 12, 14, 16, 18, 20
     C db 4, 6, 8, 10, 12, 14, 16, 18, 20, 22
@@ -42,7 +40,7 @@ next:
 
     inc r11
     cmp r11, 10
-    jl next
+    jb next
 
     movzx eax, byte [r10 + 9]    
     ret
